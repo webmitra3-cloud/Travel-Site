@@ -1,40 +1,50 @@
+import { useEffect, useMemo } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { useRegisterMutation } from '../api/authApi.js'
-import { useDispatch } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { setCredentials } from '../app/authSlice.js'
 import { useNavigate, Link } from 'react-router-dom'
 import { useLanguage } from '../contexts/LanguageContext.jsx'
 
-const schema = z
-  .object({
-    name: z.string().min(2, 'Name is required'),
-    email: z.string().email('Enter a valid email'),
-    password: z.string().min(6, 'Password must be at least 6 characters'),
-    confirmPassword: z.string().min(6, 'Confirm your password'),
-  })
-  .refine((data) => data.password === data.confirmPassword, {
-    message: 'Passwords do not match',
-    path: ['confirmPassword'],
-  })
-
 function Register() {
   const dispatch = useDispatch()
   const navigate = useNavigate()
+  const { isAuthenticated, user } = useSelector((state) => state.auth)
   const [registerUser, { isLoading, error }] = useRegisterMutation()
   const { t } = useLanguage()
+  const schema = useMemo(
+    () =>
+      z
+        .object({
+          name: z.string().min(2, t('auth.validationName')),
+          email: z.string().email(t('auth.validationEmail')),
+          password: z.string().min(6, t('auth.validationPassword')),
+          confirmPassword: z.string().min(6, t('auth.validationConfirm')),
+        })
+        .refine((data) => data.password === data.confirmPassword, {
+          message: t('auth.validationPasswordsMismatch'),
+          path: ['confirmPassword'],
+        }),
+    [t],
+  )
   const {
     register,
     handleSubmit,
     formState: { errors },
   } = useForm({ resolver: zodResolver(schema) })
 
+  useEffect(() => {
+    if (!isAuthenticated) return
+    navigate(user?.role === 'ADMIN' ? '/admin' : '/profile', { replace: true })
+  }, [isAuthenticated, navigate, user?.role])
+
   const errorMessage =
     error?.data?.message ||
     error?.data?.errors?.[0]?.message ||
     error?.data ||
-    'Registration failed. Please try again.'
+    t('auth.registerFailed')
 
   const onSubmit = async (values) => {
     try {
@@ -44,16 +54,10 @@ function Register() {
         response?.data?.user ||
         response?.data ||
         response
-      dispatch(
-        setCredentials({
-          user: {
-            name: payload?.name || values.name,
-            email: payload?.email || values.email,
-            role: payload?.role || 'USER',
-          },
-        }),
-      )
-      navigate('/')
+      dispatch(setCredentials({ user: payload }))
+      navigate(payload?.role === 'ADMIN' ? '/admin' : '/profile', {
+        replace: true,
+      })
     } catch {
       // Error handled via RTK Query error state.
     }
@@ -64,15 +68,15 @@ function Register() {
       <div className="mx-auto max-w-md">
         <div className="card-surface p-8 animate-fade-rise">
           <h1 className="font-display text-3xl text-ink">
-            {t('registerTitle')}
+            {t('auth.registerTitle')}
           </h1>
           <p className="mt-2 text-sm text-slate-600">
-            {t('registerSubtitle')}
+            {t('auth.registerSubtitle')}
           </p>
           <form onSubmit={handleSubmit(onSubmit)} className="mt-6 space-y-4">
             <div>
               <label className="text-xs uppercase tracking-[0.2em] text-slate-500">
-                {t('registerName')}
+                {t('auth.name')}
               </label>
               <input
                 type="text"
@@ -88,7 +92,7 @@ function Register() {
             </div>
             <div>
               <label className="text-xs uppercase tracking-[0.2em] text-slate-500">
-                {t('registerEmail')}
+                {t('auth.email')}
               </label>
               <input
                 type="email"
@@ -104,7 +108,7 @@ function Register() {
             </div>
             <div>
               <label className="text-xs uppercase tracking-[0.2em] text-slate-500">
-                {t('registerPassword')}
+                {t('auth.password')}
               </label>
               <input
                 type="password"
@@ -120,7 +124,7 @@ function Register() {
             </div>
             <div>
               <label className="text-xs uppercase tracking-[0.2em] text-slate-500">
-                {t('registerConfirm')}
+                {t('auth.confirmPassword')}
               </label>
               <input
                 type="password"
@@ -144,13 +148,13 @@ function Register() {
               className="w-full rounded-xl bg-blue-700 px-4 py-2 text-sm font-semibold text-white transition hover:bg-blue-600"
               disabled={isLoading}
             >
-              {isLoading ? t('authCreating') : t('registerButton')}
+              {isLoading ? t('auth.creating') : t('auth.register')}
             </button>
           </form>
           <p className="mt-4 text-center text-sm text-slate-600">
-            {t('authExisting')}{' '}
+            {t('auth.existing')}{' '}
             <Link to="/login" className="font-semibold text-blue-700">
-              {t('authSignInLink')}
+              {t('auth.signInLink')}
             </Link>
           </p>
         </div>

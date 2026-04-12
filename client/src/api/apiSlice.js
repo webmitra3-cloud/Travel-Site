@@ -56,6 +56,8 @@ export const apiSlice = createApi({
     'Inquiries',
     'Stats',
     'Profile',
+    'Notifications',
+    'Dashboard',
     'Gallery',
     'Hero',
   ],

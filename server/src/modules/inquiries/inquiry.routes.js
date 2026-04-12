@@ -13,12 +13,47 @@ const validate = (schema) => (req, res, next) => {
   }
 }
 
-const inquirySchema = z.object({
-  name: z.string().optional(),
-  email: z.string().email().optional(),
-  subject: z.string().min(3),
-  message: z.string().min(10),
-})
+const inquirySchema = z
+  .object({
+    requestType: z.enum(['GENERAL', 'TRIP_REQUEST']).optional().default('GENERAL'),
+    name: z.string().min(2).optional(),
+    email: z.string().email().optional(),
+    phone: z.string().optional(),
+    country: z.string().optional(),
+    destination: z.string().optional(),
+    travelDate: z.coerce.date().optional(),
+    duration: z.string().optional(),
+    groupSize: z.coerce.number().min(1).max(50).optional(),
+    budget: z.string().optional(),
+    language: z.enum(['en', 'hi', 'ne', 'ja', 'zh']).optional().default('en'),
+    subject: z.string().min(3),
+    message: z.string().min(10),
+  })
+  .superRefine((data, ctx) => {
+    if (data.requestType === 'TRIP_REQUEST') {
+      if (!data.name?.trim()) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: 'Name is required for trip requests',
+          path: ['name'],
+        })
+      }
+      if (!data.email?.trim()) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: 'Email is required for trip requests',
+          path: ['email'],
+        })
+      }
+      if (!data.destination?.trim()) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: 'Destination is required for trip requests',
+          path: ['destination'],
+        })
+      }
+    }
+  })
 
 const inquiryRoutes = Router()
 const adminInquiryRoutes = Router()

@@ -12,8 +12,11 @@ export const listTreks = async ({
   maxDays,
   priceMin,
   priceMax,
+  includeInactive = false,
 }) => {
-  const query = { isActive: true }
+  const shouldIncludeInactive =
+    includeInactive === true || includeInactive === 'true'
+  const query = shouldIncludeInactive ? {} : { isActive: true }
   if (search) {
     query.name = { $regex: search, $options: 'i' }
   }

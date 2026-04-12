@@ -1,4 +1,5 @@
 import * as inquiryService from './inquiry.service.js'
+import { sendTripRequestEmails } from '../../utils/mailer.js'
 
 export const createInquiry = async (req, res, next) => {
   try {
@@ -6,7 +7,17 @@ export const createInquiry = async (req, res, next) => {
       req.body,
       req.user?.id,
     )
-    res.status(201).json(inquiry)
+    let emailStatus = { sent: false, reason: 'Not requested' }
+
+    if (inquiry.requestType === 'TRIP_REQUEST') {
+      try {
+        emailStatus = await sendTripRequestEmails(inquiry)
+      } catch (mailError) {
+        emailStatus = { sent: false, reason: mailError.message || 'Email delivery failed' }
+      }
+    }
+
+    res.status(201).json({ inquiry, emailStatus })
   } catch (error) {
     next(error)
   }

@@ -7,6 +7,24 @@ const cookieOptions = {
   sameSite: 'lax',
 }
 
+const serializeUser = (user) => ({
+  id: user._id,
+  name: user.name,
+  email: user.email,
+  phone: user.phone || '',
+  country: user.country || '',
+  bio: user.bio || '',
+  avatar: user.avatar || '',
+  role: user.role,
+  preferredContactMethod: user.preferredContactMethod || 'EMAIL',
+  notificationPreferences: user.notificationPreferences || {
+    email: true,
+    sms: false,
+    tripReminders: true,
+    marketing: false,
+  },
+})
+
 const setAuthCookies = (res, accessToken, refreshToken) => {
   res.cookie('accessToken', accessToken, {
     ...cookieOptions,
@@ -27,7 +45,7 @@ export const register = async (req, res, next) => {
     })
     setAuthCookies(res, login.accessToken, login.refreshToken)
     res.status(201).json({
-      user: { id: login.user._id, name: login.user.name, email: login.user.email, role: login.user.role },
+      user: serializeUser(login.user),
     })
   } catch (error) {
     next(error)
@@ -39,7 +57,7 @@ export const login = async (req, res, next) => {
     const { user, accessToken, refreshToken } = await authService.loginUser(req.body)
     setAuthCookies(res, accessToken, refreshToken)
     res.json({
-      user: { id: user._id, name: user.name, email: user.email, role: user.role },
+      user: serializeUser(user),
     })
   } catch (error) {
     next(error)
@@ -53,7 +71,7 @@ export const refresh = async (req, res, next) => {
       await authService.refreshTokens(refreshToken)
     setAuthCookies(res, accessToken, newRefresh)
     res.json({
-      user: { id: user._id, name: user.name, email: user.email, role: user.role },
+      user: serializeUser(user),
     })
   } catch (error) {
     next(error)
@@ -70,4 +88,21 @@ export const logout = async (req, res, next) => {
   } catch (error) {
     next(error)
   }
+}
+
+export const me = async (req, res) => {
+  res.json({
+    user: serializeUser({
+      _id: req.user.id,
+      name: req.user.name,
+      email: req.user.email,
+      phone: req.user.phone,
+      country: req.user.country,
+      bio: req.user.bio,
+      avatar: req.user.avatar,
+      role: req.user.role,
+      preferredContactMethod: req.user.preferredContactMethod,
+      notificationPreferences: req.user.notificationPreferences,
+    }),
+  })
 }

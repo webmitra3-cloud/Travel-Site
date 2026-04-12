@@ -6,6 +6,20 @@ const UserSchema = new mongoose.Schema(
     email: { type: String, required: true, unique: true, lowercase: true },
     password: { type: String, required: true },
     phone: { type: String, default: '' },
+    country: { type: String, default: '' },
+    bio: { type: String, default: '' },
+    avatar: { type: String, default: '' },
+    preferredContactMethod: {
+      type: String,
+      enum: ['EMAIL', 'SMS', 'BOTH'],
+      default: 'EMAIL',
+    },
+    notificationPreferences: {
+      email: { type: Boolean, default: true },
+      sms: { type: Boolean, default: false },
+      tripReminders: { type: Boolean, default: true },
+      marketing: { type: Boolean, default: false },
+    },
     role: {
       type: String,
       enum: ['USER', 'ADMIN', 'user', 'admin'],

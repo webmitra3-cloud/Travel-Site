@@ -1,6 +1,7 @@
 import { Router } from 'express'
 import { z } from 'zod'
-import { register, login, refresh, logout } from './auth.controller.js'
+import authMiddleware from '../../middleware/authMiddleware.js'
+import { register, login, refresh, logout, me } from './auth.controller.js'
 
 const validate = (schema) => (req, res, next) => {
   try {
@@ -27,6 +28,7 @@ const router = Router()
 
 router.post('/register', validate(registerSchema), register)
 router.post('/login', validate(loginSchema), login)
+router.get('/me', authMiddleware, me)
 router.post('/refresh', refresh)
 router.post('/logout', logout)
 

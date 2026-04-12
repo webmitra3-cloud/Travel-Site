@@ -16,6 +16,17 @@ const env = {
   cookieSecure: process.env.COOKIE_SECURE === 'true',
   stripeSecret: process.env.STRIPE_SECRET_KEY,
   stripeWebhookSecret: process.env.STRIPE_WEBHOOK_SECRET,
+  smtpHost: process.env.SMTP_HOST || 'smtp.gmail.com',
+  smtpPort: Number(process.env.SMTP_PORT || 587),
+  smtpSecure: process.env.SMTP_SECURE === 'true',
+  smtpUser: process.env.SMTP_USER || '',
+  smtpPass: process.env.SMTP_PASS || '',
+  mailFrom: process.env.MAIL_FROM || process.env.SMTP_USER || '',
+  adminInquiryEmail:
+    process.env.ADMIN_INQUIRY_EMAIL ||
+    process.env.MAIL_FROM ||
+    process.env.SMTP_USER ||
+    '',
 }
 
 export default env

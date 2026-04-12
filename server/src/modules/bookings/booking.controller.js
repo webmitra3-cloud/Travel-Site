@@ -22,6 +22,7 @@ export const createBooking = async (req, res, next) => {
 
 export const listMyBookings = async (req, res, next) => {
   try {
+    await bookingService.syncUpcomingTripReminders(req.user.id)
     const items = await bookingService.listMyBookings(req.user.id)
     res.json(items)
   } catch (error) {
@@ -41,6 +42,9 @@ export const listBookings = async (req, res, next) => {
 export const updateBooking = async (req, res, next) => {
   try {
     const booking = await bookingService.updateBooking(req.params.id, req.body)
+    if (!booking) {
+      return res.status(404).json({ message: 'Booking not found' })
+    }
     if (booking?.paymentStatus === 'PAID') {
       const existing = await Payment.findOne({ booking: booking._id })
       if (!existing) {
@@ -55,6 +59,28 @@ export const updateBooking = async (req, res, next) => {
       }
     }
     res.json(booking)
+  } catch (error) {
+    next(error)
+  }
+}
+
+export const listBookingMessages = async (req, res, next) => {
+  try {
+    const items = await bookingService.listBookingMessages(req.params.id, req.user)
+    res.json(items)
+  } catch (error) {
+    next(error)
+  }
+}
+
+export const createBookingMessage = async (req, res, next) => {
+  try {
+    const message = await bookingService.createBookingMessage(
+      req.params.id,
+      req.user,
+      req.body,
+    )
+    res.status(201).json(message)
   } catch (error) {
     next(error)
   }

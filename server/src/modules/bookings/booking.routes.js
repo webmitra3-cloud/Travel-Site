@@ -4,7 +4,9 @@ import authMiddleware from '../../middleware/authMiddleware.js'
 import roleMiddleware from '../../middleware/roleMiddleware.js'
 import {
   createBooking,
+  createBookingMessage,
   listMyBookings,
+  listBookingMessages,
   listBookings,
   updateBooking,
   getInvoice,
@@ -35,7 +37,19 @@ const bookingSchema = z.object({
 
 const bookingUpdateSchema = z.object({
   status: z.enum(['PENDING', 'CONFIRMED', 'COMPLETED', 'CANCELLED']).optional(),
-  paymentStatus: z.string().optional(),
+  paymentStatus: z.enum(['UNPAID', 'PROCESSING', 'PAID', 'FAILED']).optional(),
+  crmReference: z.string().optional(),
+  assignedOwnerName: z.string().optional(),
+  assignedOwnerEmail: z.string().optional(),
+  assignedOwnerPhone: z.string().optional(),
+  meetingPoint: z.string().optional(),
+  pickupLocation: z.string().optional(),
+  latestUpdate: z.string().optional(),
+  adminNotes: z.string().optional(),
+})
+
+const bookingMessageSchema = z.object({
+  message: z.string().min(1).max(2000),
 })
 
 const bookingRoutes = Router()
@@ -44,6 +58,8 @@ const adminBookingRoutes = Router()
 bookingRoutes.use(authMiddleware)
 bookingRoutes.post('/', validate(bookingSchema), createBooking)
 bookingRoutes.get('/me', listMyBookings)
+bookingRoutes.get('/:id/messages', listBookingMessages)
+bookingRoutes.post('/:id/messages', validate(bookingMessageSchema), createBookingMessage)
 bookingRoutes.get('/:id/invoice', getInvoice)
 
 adminBookingRoutes.use(authMiddleware, roleMiddleware('ADMIN'))

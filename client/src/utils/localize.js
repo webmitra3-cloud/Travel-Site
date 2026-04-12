@@ -1,0 +1,143 @@
+const termTranslations = {
+  hi: {
+    Everest: 'एवरेस्ट',
+    Annapurna: 'अन्नपूर्णा',
+    Langtang: 'लाङटाङ',
+    Mustang: 'मुस्ताङ',
+    Nepal: 'नेपाल',
+    'Nepal Himalaya': 'नेपाल हिमालय',
+    'Spring / Autumn': 'वसंत / शरद',
+    'Spring and Autumn': 'वसंत और शरद',
+    Spring: 'वसंत',
+    Summer: 'गर्मी',
+    Autumn: 'शरद',
+    Winter: 'सर्दी',
+    Easy: 'आसान',
+    Moderate: 'मध्यम',
+    Challenging: 'चुनौतीपूर्ण',
+    Extreme: 'अत्यंत कठिन',
+    Days: 'दिन',
+    Duration: 'अवधि',
+    Difficulty: 'कठिनाई',
+    Region: 'क्षेत्र',
+    'Best Season': 'उत्तम मौसम',
+    'Average rating': 'औसत रेटिंग',
+    Traveler: 'यात्री',
+    'Read more': 'और पढ़ें',
+    'Book now': 'अभी बुक करें',
+    OPEN: 'खुला',
+    FULL: 'पूर्ण',
+    LIMITED: 'सीमित',
+  },
+  ne: {
+    Everest: 'एभरेस्ट',
+    Annapurna: 'अन्नपूर्ण',
+    Langtang: 'लाङटाङ',
+    Mustang: 'मुस्ताङ',
+    Nepal: 'नेपाल',
+    'Nepal Himalaya': 'नेपाल हिमालय',
+    'Spring / Autumn': 'वसन्त / शरद',
+    'Spring and Autumn': 'वसन्त र शरद',
+    Spring: 'वसन्त',
+    Summer: 'गर्मी',
+    Autumn: 'शरद',
+    Winter: 'जाडो',
+    Easy: 'सजिलो',
+    Moderate: 'मध्यम',
+    Challenging: 'चुनौतीपूर्ण',
+    Extreme: 'अत्यन्त कठिन',
+    Days: 'दिन',
+    Duration: 'अवधि',
+    Difficulty: 'कठिनाइ',
+    Region: 'क्षेत्र',
+    'Best Season': 'उत्तम मौसम',
+    'Average rating': 'औसत मूल्याङ्कन',
+    Traveler: 'यात्री',
+    'Read more': 'थप पढ्नुहोस्',
+    'Book now': 'अहिले बुक गर्नुहोस्',
+    OPEN: 'खुला',
+    FULL: 'पूरा',
+    LIMITED: 'सीमित',
+  },
+  ja: {
+    Everest: 'エベレスト',
+    Annapurna: 'アンナプルナ',
+    Langtang: 'ランタン',
+    Mustang: 'ムスタン',
+    Nepal: 'ネパール',
+    'Nepal Himalaya': 'ネパール・ヒマラヤ',
+    'Spring / Autumn': '春 / 秋',
+    'Spring and Autumn': '春と秋',
+    Spring: '春',
+    Summer: '夏',
+    Autumn: '秋',
+    Winter: '冬',
+    Easy: '初級',
+    Moderate: '中級',
+    Challenging: '上級',
+    Extreme: '最難関',
+    Days: '日',
+    Duration: '日程',
+    Difficulty: '難易度',
+    Region: '地域',
+    'Best Season': '最適シーズン',
+    'Average rating': '平均評価',
+    Traveler: '旅行者',
+    'Read more': '詳しく見る',
+    'Book now': '今すぐ予約',
+    OPEN: '受付中',
+    FULL: '満席',
+    LIMITED: '残り少数',
+  },
+  zh: {
+    Everest: '珠峰',
+    Annapurna: '安纳布尔纳',
+    Langtang: '朗塘',
+    Mustang: '木斯塘',
+    Nepal: '尼泊尔',
+    'Nepal Himalaya': '尼泊尔喜马拉雅',
+    'Spring / Autumn': '春季 / 秋季',
+    'Spring and Autumn': '春季和秋季',
+    Spring: '春季',
+    Summer: '夏季',
+    Autumn: '秋季',
+    Winter: '冬季',
+    Easy: '简单',
+    Moderate: '中等',
+    Challenging: '挑战级',
+    Extreme: '极难',
+    Days: '天',
+    Duration: '时长',
+    Difficulty: '难度',
+    Region: '地区',
+    'Best Season': '最佳季节',
+    'Average rating': '平均评分',
+    Traveler: '旅客',
+    'Read more': '查看详情',
+    'Book now': '立即预订',
+    OPEN: '开放',
+    FULL: '已满',
+    LIMITED: '名额有限',
+  },
+}
+
+export const translateKnownTerm = (value, language) => {
+  if (!value || language === 'en') return value
+  return termTranslations[language]?.[value] || value
+}
+
+export const getLocalizedField = (item, field, language, fallback = '') => {
+  if (!item) return fallback
+
+  const translationBucket =
+    item?.translations?.[language] ||
+    item?.locales?.[language] ||
+    item?.i18n?.[language]
+
+  if (translationBucket?.[field]) return translationBucket[field]
+
+  const fieldTranslations = item?.[`${field}Translations`]
+  if (fieldTranslations?.[language]) return fieldTranslations[language]
+
+  return item?.[field] || fallback
+}

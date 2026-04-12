@@ -4,18 +4,18 @@ export default {
   theme: {
     extend: {
       colors: {
-        ink: '#0a1a33',
-        glacier: '#eef4ff',
-        alpine: '#1e3a8a',
-        ember: '#f59e0b',
-        pine: '#0f2c5c',
+        ink: '#21354e',
+        glacier: '#f7f2e8',
+        alpine: '#1f4f78',
+        ember: '#c7913f',
+        pine: '#173553',
       },
       fontFamily: {
         display: ['"Poppins"', 'sans-serif'],
         body: ['"Poppins"', 'sans-serif'],
       },
       boxShadow: {
-        float: '0 24px 60px -24px rgba(16, 42, 110, 0.4)',
+        float: '0 22px 48px -28px rgba(20, 35, 50, 0.35)',
       },
     },
   },

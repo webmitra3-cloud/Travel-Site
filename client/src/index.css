@@ -1,12 +1,19 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  color: #0a1a33;
-  background-color: #f3f7ff;
+  color: #21354e;
+  background-color: #f7f2e8;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  width: 100%;
 }
 
 * {
@@ -15,13 +22,33 @@
 
 body {
   margin: 0;
+  min-width: 320px;
+  overflow-x: hidden;
   font-family: 'Poppins', sans-serif;
   min-height: 100vh;
-  background:
-    radial-gradient(circle at 15% 10%, rgba(30, 64, 175, 0.12), transparent 50%),
-    radial-gradient(circle at 85% 20%, rgba(59, 130, 246, 0.12), transparent 40%),
-    radial-gradient(circle at 30% 80%, rgba(14, 116, 144, 0.1), transparent 45%),
-    #f3f7ff;
+  background: #f7f2e8;
+  color: #21354e;
+  font-weight: 400;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+img {
+  display: block;
+  max-width: 100%;
 }
 
 a {
@@ -30,11 +57,73 @@ a {
 }
 
 .container-shell {
-  @apply mx-auto w-full max-w-6xl px-4 md:px-6;
+  @apply mx-auto w-full max-w-[1320px] px-4 sm:px-6 lg:px-8;
 }
 
 .card-surface {
-  @apply rounded-2xl bg-white/90 shadow-float backdrop-blur;
+  @apply rounded-none border border-stone-200 bg-white shadow-float;
+}
+
+.travel-button {
+  @apply inline-flex items-center justify-center border border-alpine bg-alpine px-6 py-3 text-sm font-semibold uppercase tracking-[0.18em] text-white transition hover:bg-pine;
+}
+
+.travel-button-outline {
+  @apply inline-flex items-center justify-center border border-white/80 px-6 py-3 text-sm font-semibold uppercase tracking-[0.18em] text-white transition hover:bg-white hover:text-ink;
+}
+
+.travel-link {
+  @apply inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.18em] text-alpine transition hover:text-ember;
+}
+
+.travel-card {
+  @apply overflow-hidden border border-stone-200 bg-white shadow-float;
+}
+
+.travel-panel {
+  @apply border border-stone-200 bg-white shadow-float;
+}
+
+.section-eyebrow {
+  @apply text-xs font-semibold uppercase tracking-[0.35em] text-ember;
+}
+
+.section-title {
+  @apply mt-3 font-display text-3xl font-bold text-ink md:text-4xl;
+}
+
+.section-copy {
+  @apply mt-3 max-w-3xl text-sm leading-7 text-slate-600 md:text-base;
+}
+
+.travel-input {
+  @apply w-full border border-stone-300 bg-white px-4 py-3 text-sm text-ink outline-none transition focus:border-alpine;
+}
+
+.travel-select {
+  @apply w-full border border-stone-300 bg-white px-4 py-3 text-sm text-ink outline-none transition focus:border-alpine;
+}
+
+.travel-stat {
+  @apply border-l border-white/25 px-5 py-5 text-center text-white first:border-l-0;
+}
+
+.travel-badge {
+  @apply inline-flex items-center border border-ember/30 bg-amber-50 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.24em] text-amber-700;
+}
+
+.travel-checklist li {
+  @apply relative pl-5 text-sm leading-7 text-slate-600;
+}
+
+.travel-checklist li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.7rem;
+  height: 0.35rem;
+  width: 0.35rem;
+  background: #c7913f;
 }
 
 @keyframes float-slow {
@@ -84,92 +173,118 @@ a {
   }
   .bg-mist {
     background:
-      linear-gradient(120deg, rgba(219, 234, 254, 0.6), rgba(255, 255, 255, 0.9)),
-      radial-gradient(circle at 10% 20%, rgba(191, 219, 254, 0.8), transparent 40%),
-      radial-gradient(circle at 90% 15%, rgba(224, 231, 255, 0.9), transparent 45%);
+      linear-gradient(180deg, rgba(13, 30, 48, 0.55), rgba(13, 30, 48, 0.45)),
+      linear-gradient(120deg, rgba(8, 22, 40, 0.35), rgba(8, 22, 40, 0.1));
   }
 }
 
 @layer components {
-  .admin-shell {
-    @apply min-h-screen text-ink;
+  .admin-shell-premium {
+    @apply min-h-screen text-slate-900;
     background:
-      radial-gradient(circle at 10% 10%, rgba(59, 130, 246, 0.18), transparent 45%),
-      radial-gradient(circle at 90% 5%, rgba(15, 118, 110, 0.12), transparent 40%),
-      linear-gradient(180deg, rgba(248, 250, 252, 0.95), rgba(241, 245, 249, 0.9)),
-      #f7f9fc;
-    background-attachment: fixed;
+      radial-gradient(circle at top left, rgba(14, 165, 233, 0.16), transparent 28%),
+      radial-gradient(circle at top right, rgba(147, 51, 234, 0.12), transparent 24%),
+      linear-gradient(180deg, #f7fafc 0%, #eef3f7 48%, #f8fafc 100%);
   }
-  .admin-layout {
-    @apply grid min-h-screen grid-cols-1 lg:grid-cols-[260px_1fr];
+  .admin-sidebar-overlay {
+    @apply fixed inset-0 z-30 bg-slate-950/45 backdrop-blur-sm transition lg:hidden;
   }
-  .admin-sidebar {
-    @apply border-b border-slate-200 bg-white/95 px-6 py-8 backdrop-blur lg:border-b-0 lg:border-r;
+  .admin-sidebar-shell {
+    @apply fixed inset-y-0 left-0 z-40 flex w-[312px] flex-col border-r border-white/10 bg-[linear-gradient(180deg,#08111e_0%,#102038_45%,#111b2f_100%)] transition duration-300;
+    box-shadow: 28px 0 80px -55px rgba(15, 23, 42, 0.9);
   }
-  .admin-brand {
-    @apply flex flex-col gap-1;
+  .admin-sidebar-toggle {
+    @apply inline-flex h-10 w-10 items-center justify-center rounded-2xl border border-white/10 bg-white/5 text-slate-200 transition hover:border-sky-300/40 hover:bg-white/10 hover:text-white;
   }
-  .admin-brand-title {
-    @apply text-lg font-semibold text-ink;
+  .admin-sidebar-scroll {
+    @apply flex-1 overflow-y-auto px-4 py-6;
   }
-  .admin-brand-sub {
-    @apply text-xs uppercase tracking-[0.2em] text-blue-600;
+  .admin-sidebar-link {
+    @apply flex items-center justify-between rounded-[22px] px-4 py-3 text-sm font-medium text-slate-300 transition hover:bg-white/10 hover:text-white;
   }
-  .admin-nav {
-    @apply mt-8 space-y-2 text-sm;
+  .admin-sidebar-link.active {
+    @apply bg-white text-slate-950 shadow-[0_25px_60px_-40px_rgba(255,255,255,0.85)];
   }
-  .admin-nav-link {
-    @apply flex items-center justify-between rounded-2xl px-4 py-3 text-slate-600 transition hover:bg-blue-50 hover:text-blue-700;
-    box-shadow: inset 0 0 0 1px rgba(226, 232, 240, 0.5);
+  .admin-sidebar-badge {
+    @apply rounded-full bg-slate-900/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-slate-500;
   }
-  .admin-nav-link.active {
-    @apply bg-blue-600 text-white shadow-lg shadow-blue-200/60;
-    box-shadow: 0 12px 28px -18px rgba(37, 99, 235, 0.8);
+  .admin-content-shell {
+    @apply min-h-screen transition-[padding] duration-300;
   }
-  .admin-main {
-    @apply p-6 lg:p-8;
+  .admin-content-area {
+    @apply px-4 pb-10 pt-6 md:px-6 lg:px-8;
   }
-  .admin-topbar {
-    @apply mb-6 flex flex-col gap-3 rounded-3xl border border-slate-200 bg-white/90 p-5 shadow-sm md:flex-row md:items-center md:justify-between;
+  .admin-topbar-shell {
+    @apply sticky top-0 z-20 flex flex-col gap-4 border-b border-slate-200/80 bg-[rgba(248,250,252,0.85)] px-4 py-4 backdrop-blur md:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8;
   }
-  .admin-topbar-title {
-    @apply text-lg font-semibold text-ink;
+  .admin-profile-chip {
+    @apply flex items-center gap-3 rounded-[24px] border border-slate-200 bg-white px-3 py-2 shadow-[0_16px_32px_-28px_rgba(15,23,42,0.45)];
   }
-  .admin-topbar-sub {
-    @apply text-xs uppercase tracking-[0.2em] text-slate-500;
+  .admin-page-header {
+    @apply flex flex-col gap-5 rounded-[34px] border border-white/80 bg-[linear-gradient(180deg,rgba(255,255,255,0.95),rgba(255,255,255,0.82))] p-7 shadow-[0_30px_80px_-60px_rgba(15,23,42,0.55)] lg:flex-row lg:items-end lg:justify-between;
   }
-  .admin-card {
-    @apply rounded-3xl border border-slate-200 bg-white/95 shadow-[0_18px_50px_-40px_rgba(15,23,42,0.45)];
+  .admin-surface {
+    @apply rounded-[32px] border border-white/80 bg-[linear-gradient(180deg,rgba(255,255,255,0.96),rgba(255,255,255,0.88))] shadow-[0_30px_80px_-58px_rgba(15,23,42,0.5)];
   }
-  .admin-card-soft {
-    @apply rounded-3xl border border-blue-100 bg-blue-50/70;
+  .admin-icon-shell {
+    @apply flex h-11 w-11 items-center justify-center rounded-2xl border border-slate-200 bg-white text-slate-700 shadow-[0_18px_32px_-26px_rgba(15,23,42,0.5)];
   }
-  .admin-pill {
-    @apply inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs text-slate-600;
-  }
-  .admin-input {
-    @apply rounded-2xl border border-slate-200 bg-white px-3 py-2 text-sm focus:border-blue-500 focus:outline-none;
+  .admin-icon-button {
+    @apply inline-flex h-10 w-10 items-center justify-center rounded-2xl border border-slate-200 bg-white text-slate-600 transition hover:border-sky-300 hover:text-sky-700;
   }
   .admin-button {
-    @apply rounded-2xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-blue-500;
+    @apply inline-flex items-center justify-center rounded-2xl bg-[linear-gradient(135deg,#0f172a,#1d4ed8)] px-4 py-2.5 text-sm font-semibold text-white transition hover:opacity-95;
+    box-shadow: 0 20px 34px -24px rgba(29, 78, 216, 0.9);
   }
   .admin-button-secondary {
-    @apply rounded-2xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-600 transition hover:border-blue-300 hover:text-blue-700;
+    @apply inline-flex items-center justify-center rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:border-sky-300 hover:text-sky-700;
   }
-  .admin-table {
+  .admin-input {
+    @apply w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-sky-400;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  }
+  .admin-field {
+    @apply block;
+  }
+  .admin-field span {
+    @apply mb-2 block text-xs font-semibold uppercase tracking-[0.24em] text-slate-500;
+  }
+  .admin-search {
+    @apply flex items-center gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-slate-400 shadow-[0_18px_32px_-28px_rgba(15,23,42,0.35)];
+  }
+  .admin-search input {
+    @apply w-full bg-transparent text-sm text-slate-900 outline-none placeholder:text-slate-400;
+  }
+  .admin-block-card {
+    @apply rounded-[30px] border border-slate-200 bg-white px-5 py-5 shadow-[0_18px_42px_-36px_rgba(15,23,42,0.45)];
+  }
+  .admin-drawer {
+    @apply flex h-full min-h-[560px] flex-col overflow-hidden rounded-[32px] border border-white/80 bg-[linear-gradient(180deg,rgba(255,255,255,0.97),rgba(248,250,252,0.96))] shadow-[0_30px_80px_-58px_rgba(15,23,42,0.55)];
+  }
+  .admin-table-premium {
     @apply w-full border-separate border-spacing-y-3 text-sm;
   }
-  .admin-table thead th {
-    @apply px-4 text-left text-xs uppercase tracking-[0.2em] text-slate-400;
+  .admin-table-premium thead th {
+    @apply px-4 text-left text-[11px] font-semibold uppercase tracking-[0.24em] text-slate-400;
   }
-  .admin-table tbody tr {
-    @apply rounded-2xl bg-white shadow-sm;
+  .admin-table-premium tbody tr {
+    @apply rounded-[22px] bg-white shadow-[0_20px_40px_-34px_rgba(15,23,42,0.4)];
   }
-  .admin-table tbody td {
+  .admin-table-premium tbody td {
     @apply px-4 py-4 text-slate-600;
   }
-  .admin-table tbody tr:hover {
-    @apply bg-blue-50/40;
+  .admin-table-premium tbody tr:hover {
+    @apply bg-sky-50/40;
+  }
+  .admin-toggle {
+    @apply flex items-center gap-3 text-sm font-semibold text-slate-700;
+  }
+  .admin-toggle input {
+    @apply h-4 w-4 accent-sky-600;
+  }
+  .admin-masonry-grid {
+    @apply grid gap-4 md:grid-cols-2;
+    grid-auto-rows: 180px;
   }
   .admin-badge {
     @apply rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-slate-600;
